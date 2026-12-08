@@ -1,0 +1,10 @@
+{
+  "name": "tab-manager-groups-backup",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tab Manager — Safe Chrome & Microsoft Edge Tab & Tab Group Backup Manager (MV3)",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

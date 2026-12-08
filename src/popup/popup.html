@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Manager</title>
+  <link rel="stylesheet" href="../ui/theme.css" />
+  <link rel="stylesheet" href="../ui/components.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <header class="popup__header">
+      <div class="popup__brand">
+        <img src="../../assets/icons/icon48.png" alt="" class="popup__logo" width="32" height="32" />
+        <div>
+          <h1 class="popup__title">Tab Manager</h1>
+          <p id="browser-label" class="popup__subtitle">Scanning browser tabs…</p>
+        </div>
+      </div>
+      <span class="md-badge md-badge--success" title="Tab Manager never closes, moves, or modifies your open browser tabs.">
+        <span id="shield-icon"></span>
+        Read-Only
+      </span>
+    </header>
+
+    <section class="popup__stats" aria-label="Live browser overview">
+      <div class="stat-tile">
+        <span id="stat-windows" class="stat-tile__value">—</span>
+        <span class="stat-tile__label">Windows</span>
+      </div>
+      <div class="stat-tile">
+        <span id="stat-groups" class="stat-tile__value">—</span>
+        <span class="stat-tile__label">Tab Groups</span>
+      </div>
+      <div class="stat-tile">
+        <span id="stat-tabs" class="stat-tile__value">—</span>
+        <span class="stat-tile__label">Total Tabs</span>
+      </div>
+      <div id="stat-dups-tile" class="stat-tile">
+        <span id="stat-dups" class="stat-tile__value">—</span>
+        <span class="stat-tile__label">Duplicates</span>
+      </div>
+    </section>
+
+    <section id="groups-preview-section" class="popup__groups" hidden>
+      <div class="popup__section-head">
+        <span>Active Tab Groups</span>
+        <span id="groups-more-label" class="popup__muted"></span>
+      </div>
+      <div id="groups-preview-list" class="popup__group-pills"></div>
+    </section>
+
+    <div id="draft-notice" class="md-callout md-callout--info popup__draft" hidden>
+      <span id="draft-icon"></span>
+      <span>You have an unsaved staging session ready to resume.</span>
+    </div>
+
+    <section class="popup__actions">
+      <button id="btn-open-workspace" type="button" class="md-btn md-btn--filled md-btn--lg popup__primary-btn">
+        <span id="open-icon"></span>
+        Open Staging Workspace
+      </button>
+
+      <div class="popup__quick-grid">
+        <button id="btn-open-duplicates" type="button" class="md-btn md-btn--tonal popup__quick-btn">
+          <span id="dup-icon"></span>
+          <span id="dup-btn-label">Clean Duplicates</span>
+        </button>
+        <button id="btn-open-export" type="button" class="md-btn md-btn--outlined popup__quick-btn">
+          <span id="export-icon"></span>
+          Export JSON
+        </button>
+        <button id="btn-open-import" type="button" class="md-btn md-btn--outlined popup__quick-btn">
+          <span id="import-icon"></span>
+          Import JSON
+        </button>
+        <button id="btn-open-restore" type="button" class="md-btn md-btn--outlined popup__quick-btn">
+          <span id="restore-icon"></span>
+          Safe Restore
+        </button>
+      </div>
+    </section>
+
+    <footer class="popup__footer">
+      <span id="lock-icon"></span>
+      <span>Safe Mode: Open tabs &amp; tab groups are never closed or altered.</span>
+    </footer>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

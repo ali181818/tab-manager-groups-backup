@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Manager — Safe Tab &amp; Group Staging Workspace</title>
+  <link rel="stylesheet" href="../ui/theme.css" />
+  <link rel="stylesheet" href="../ui/components.css" />
+  <link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <div class="brand">
+          <img src="../../assets/icons/icon48.png" alt="" class="brand__logo" width="32" height="32" />
+          <div class="brand__text">
+            <span class="brand__name">Tab Manager</span>
+            <span class="brand__sub">Staging Workspace</span>
+          </div>
+        </div>
+        <button id="btn-safety-pill" type="button" class="safety-pill" title="Click to inspect Tab Manager safety guarantees">
+          <span id="icon-safety-shield"></span>
+          <span>Virtual Sandbox · Live Browser Untouched</span>
+        </button>
+      </div>
+
+      <div class="topbar__search">
+        <span id="icon-search" class="search-box__icon"></span>
+        <input
+          id="global-search"
+          type="search"
+          class="search-box__input"
+          placeholder="Search tabs, URLs, domains, or groups… (Press /)"
+          autocomplete="off"
+          aria-label="Search staged tabs and groups"
+        />
+        <button id="btn-clear-search" type="button" class="md-icon-btn md-icon-btn--sm search-box__clear" hidden aria-label="Clear search">
+          <span id="icon-clear-search"></span>
+        </button>
+      </div>
+
+      <div class="topbar__actions">
+        <div class="history-controls" role="group" aria-label="History controls">
+          <button id="btn-undo" type="button" class="md-icon-btn" disabled title="Undo (Ctrl+Z)" aria-label="Undo">
+            <span id="icon-undo"></span>
+          </button>
+          <button id="btn-redo" type="button" class="md-icon-btn" disabled title="Redo (Ctrl+Y)" aria-label="Redo">
+            <span id="icon-redo"></span>
+          </button>
+        </div>
+
+        <button id="btn-collect-saved" type="button" class="md-btn md-btn--outlined md-btn--sm" title="Capture closed Saved Tab Groups from your browser's Tab Groups menu">
+          <span id="icon-collect-saved"></span>
+          <span>Collect Saved Groups</span>
+        </button>
+
+        <button id="btn-refresh-live" type="button" class="md-btn md-btn--tonal md-btn--sm" title="Capture a fresh read-only snapshot from your browser">
+          <span id="icon-refresh"></span>
+          <span>Refresh Live</span>
+        </button>
+
+        <button id="btn-import-top" type="button" class="md-btn md-btn--outlined md-btn--sm">
+          <span id="icon-import-top"></span>
+          <span>Import JSON</span>
+        </button>
+
+        <button id="btn-restore-top" type="button" class="md-btn md-btn--primary-tonal md-btn--sm">
+          <span id="icon-restore-top"></span>
+          <span>Restore</span>
+        </button>
+
+        <button id="btn-export-top" type="button" class="md-btn md-btn--filled md-btn--sm">
+          <span id="icon-export-top"></span>
+          <span>Export JSON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Body: Navigation Sidebar + Workspace Canvas -->
+    <div class="workspace-body">
+      <aside class="sidebar" aria-label="Workspace navigation and filters">
+        <nav class="nav-list" aria-label="Primary views">
+          <button type="button" class="nav-item nav-item--active" data-view="organizer">
+            <span class="nav-item__icon" data-icon="layers"></span>
+            <span class="nav-item__label">Tabs &amp; Groups</span>
+            <span id="nav-badge-tabs" class="nav-item__badge">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="duplicates">
+            <span class="nav-item__icon" data-icon="duplicates"></span>
+            <span class="nav-item__label">Duplicate Finder</span>
+            <span id="nav-badge-dups" class="nav-item__badge nav-item__badge--warn" hidden>0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="groups">
+            <span class="nav-item__icon" data-icon="folderGroup"></span>
+            <span class="nav-item__label">Tab Groups</span>
+            <span id="nav-badge-groups" class="nav-item__badge">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="backup">
+            <span class="nav-item__icon" data-icon="fileJson"></span>
+            <span class="nav-item__label">Backup &amp; Restore</span>
+          </button>
+        </nav>
+
+        <div class="sidebar__divider"></div>
+
+        <section class="sidebar__section">
+          <div class="sidebar__section-title">Windows</div>
+          <div id="sidebar-windows-list" class="window-nav-list"></div>
+        </section>
+
+        <div class="sidebar__divider"></div>
+
+        <section class="sidebar__section">
+          <div class="sidebar__section-head">
+            <span class="sidebar__section-title">Quick Filters</span>
+            <button id="btn-clear-filters" type="button" class="sidebar__clear-btn" hidden>Clear</button>
+          </div>
+          <div id="sidebar-filter-chips" class="filter-chip-wrap">
+            <button type="button" class="md-chip" data-filter="grouped">Grouped</button>
+            <button type="button" class="md-chip" data-filter="ungrouped">Ungrouped</button>
+            <button type="button" class="md-chip" data-filter="pinned">Pinned</button>
+            <button type="button" class="md-chip" data-filter="duplicates">Duplicates</button>
+            <button type="button" class="md-chip" data-filter="internal">Internal</button>
+          </div>
+          <div id="sidebar-color-filters" class="color-filter-row" aria-label="Filter by tab group color"></div>
+        </section>
+
+        <div class="sidebar__spacer"></div>
+
+        <section class="origin-card" aria-label="Snapshot origin">
+          <div class="origin-card__header">
+            <span id="origin-kind-badge" class="md-badge md-badge--primary">Live Capture</span>
+            <span id="origin-dirty-dot" class="dirty-pill" hidden>Unsaved edits</span>
+          </div>
+          <div id="origin-title" class="origin-card__title">Loading snapshot…</div>
+          <div id="origin-subtitle" class="origin-card__sub"></div>
+          <div class="origin-card__actions">
+            <button id="btn-reset-original" type="button" class="md-btn md-btn--text md-btn--sm" disabled>
+              Reset Staging
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="canvas" id="workspace-canvas">
+        <!-- Live Saved Tab Groups Collector Banner -->
+        <div id="collector-banner" class="collector-banner" hidden>
+          <div class="collector-banner__top">
+            <div class="collector-banner__title-row">
+              <span class="collector-pulse" aria-hidden="true"></span>
+              <strong>Live Saved Tab Group Collector Active</strong>
+              <span id="collector-count-badge" class="md-badge md-badge--success">0 captured</span>
+            </div>
+            <div class="collector-banner__actions">
+              <button id="btn-collector-scan" type="button" class="md-btn md-btn--tonal md-btn--sm">Scan Open Groups Now</button>
+              <button id="btn-collector-stop" type="button" class="md-btn md-btn--danger md-btn--sm">Stop Collector</button>
+            </div>
+          </div>
+          <p class="collector-banner__desc">
+            Open any closed Saved Tab Group from your browser's Tab Groups menu (top-left grid icon). Tab Manager automatically captures each opened group into Staging and keeps it safely even if you close or hide it again.
+          </p>
+          <div id="collector-captured-pills" class="collector-banner__pills"></div>
+        </div>
+
+        <!-- Resumed Draft Banner -->
+        <div id="resumed-draft-banner" class="session-banner" hidden>
+          <div class="session-banner__content">
+            <span id="icon-banner-info"></span>
+            <div>
+              <strong>Resumed previous staging session.</strong>
+              <span id="resumed-draft-text">Your live browser tabs remain completely untouched.</span>
+            </div>
+          </div>
+          <div class="session-banner__actions">
+            <button id="btn-banner-fresh" type="button" class="md-btn md-btn--tonal md-btn--sm">Capture Fresh Live Snapshot</button>
+            <button id="btn-banner-dismiss" type="button" class="md-btn md-btn--text md-btn--sm">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- Sticky Bulk Selection Bar -->
+        <div id="bulk-bar" class="bulk-bar" hidden>
+          <div class="bulk-bar__left">
+            <span id="bulk-count" class="bulk-bar__count">0 selected</span>
+            <button id="btn-bulk-select-visible" type="button" class="md-btn md-btn--text md-btn--sm">Select All Visible</button>
+            <button id="btn-bulk-clear" type="button" class="md-btn md-btn--text md-btn--sm">Clear Selection</button>
+          </div>
+          <div class="bulk-bar__right">
+            <button id="btn-bulk-move" type="button" class="md-btn md-btn--tonal md-btn--sm" disabled>
+              Move to Group…
+            </button>
+            <button id="btn-bulk-delete" type="button" class="md-btn md-btn--danger md-btn--sm" disabled>
+              Remove from Staging
+            </button>
+            <button id="btn-bulk-exit" type="button" class="md-btn md-btn--outlined md-btn--sm">Done</button>
+          </div>
+        </div>
+
+        <!-- Dynamic View Container -->
+        <div id="view-root" class="view-root"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Drag & Drop JSON Import Overlay -->
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-overlay__card">
+      <div id="drop-overlay-icon" class="drop-overlay__icon"></div>
+      <h2 class="drop-overlay__title">Drop Tab Manager JSON Backup</h2>
+      <p class="drop-overlay__sub">
+        The file will be validated and previewed safely before anything loads into your staging workspace.
+      </p>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for JSON Import -->
+  <input id="json-file-input" type="file" accept=".json,application/json" hidden />
+
+  <script type="module" src="workspace.js"></script>
+</body>
+</html>

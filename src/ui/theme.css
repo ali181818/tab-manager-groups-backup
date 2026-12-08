@@ -1,0 +1,217 @@
+/**
+ * Tab Manager Material Design 3 Dark Theme Tokens
+ *
+ * Crafted following Material Design 3 (Material You) dark tonal elevation,
+ * state layers, typography scale, motion curves, and authentic Chrome/Edge
+ * tab group color palettes.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* M3 Dark Tonal Surfaces */
+  --md-sys-color-background: #111318;
+  --md-sys-color-surface: #111318;
+  --md-sys-color-surface-dim: #111318;
+  --md-sys-color-surface-bright: #37393E;
+  --md-sys-color-surface-container-lowest: #0C0E13;
+  --md-sys-color-surface-container-low: #181B21;
+  --md-sys-color-surface-container: #1D2027;
+  --md-sys-color-surface-container-high: #272B33;
+  --md-sys-color-surface-container-highest: #323640;
+
+  /* M3 Content / On-Surface */
+  --md-sys-color-on-surface: #E4E6EE;
+  --md-sys-color-on-surface-variant: #BFC3D0;
+  --md-sys-color-on-surface-muted: #8E93A3;
+
+  /* M3 Outlines */
+  --md-sys-color-outline: #8A8F9E;
+  --md-sys-color-outline-variant: #3D424F;
+  --md-sys-color-outline-subtle: rgba(191, 195, 208, 0.12);
+
+  /* M3 Primary (Material You Dark Blue) */
+  --md-sys-color-primary: #A8C7FA;
+  --md-sys-color-on-primary: #062E6F;
+  --md-sys-color-primary-container: #184287;
+  --md-sys-color-on-primary-container: #D8E6FF;
+
+  /* M3 Secondary */
+  --md-sys-color-secondary: #BEC6DC;
+  --md-sys-color-on-secondary: #283141;
+  --md-sys-color-secondary-container: #353E52;
+  --md-sys-color-on-secondary-container: #DCE3F9;
+
+  /* M3 Tertiary */
+  --md-sys-color-tertiary: #D7BEE4;
+  --md-sys-color-on-tertiary: #3B2948;
+  --md-sys-color-tertiary-container: #523E60;
+  --md-sys-color-on-tertiary-container: #F2DAFF;
+
+  /* M3 Error */
+  --md-sys-color-error: #FFB4AB;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #5C191F;
+  --md-sys-color-on-error-container: #FFDAD6;
+
+  /* Harmonized Semantic Success & Warning (M3 Dark) */
+  --md-ext-color-success: #81C995;
+  --md-ext-color-on-success: #07381B;
+  --md-ext-color-success-container: #163824;
+  --md-ext-color-on-success-container: #C6F0D1;
+
+  --md-ext-color-warning: #FDD663;
+  --md-ext-color-on-warning: #3D2C00;
+  --md-ext-color-warning-container: #40320E;
+  --md-ext-color-on-warning-container: #FEEFC3;
+
+  /* M3 State Layers */
+  --md-state-hover: rgba(228, 230, 238, 0.08);
+  --md-state-focus: rgba(228, 230, 238, 0.12);
+  --md-state-press: rgba(228, 230, 238, 0.16);
+  --md-state-primary-hover: rgba(168, 199, 250, 0.12);
+  --md-state-error-hover: rgba(255, 180, 171, 0.12);
+
+  /* M3 Scrim & Shadows */
+  --md-sys-color-scrim: rgba(6, 8, 12, 0.72);
+  --md-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px 1px rgba(0, 0, 0, 0.22);
+  --md-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --md-elevation-3: 0 6px 20px 4px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.36);
+
+  /* M3 Shape Scale */
+  --md-shape-xs: 6px;
+  --md-shape-sm: 10px;
+  --md-shape-md: 14px;
+  --md-shape-lg: 18px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 9999px;
+
+  /* M3 Typography */
+  --md-font-sans: 'Roboto', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --md-font-mono: 'Roboto Mono', 'Cascadia Code', 'Consolas', ui-monospace, monospace;
+
+  /* M3 Motion */
+  --md-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-motion-decel: cubic-bezier(0, 0, 0, 1);
+  --md-duration-fast: 140ms;
+  --md-duration-medium: 220ms;
+  --md-duration-slow: 300ms;
+
+  /* Chrome & Microsoft Edge Tab Group Palette (M3 Dark Tuned) */
+  --group-grey-accent: #BDC1C6;
+  --group-grey-bg: #2C2F33;
+  --group-grey-text: #E8EAED;
+
+  --group-blue-accent: #8AB4F8;
+  --group-blue-bg: #1B2C47;
+  --group-blue-text: #D2E3FC;
+
+  --group-red-accent: #F28B82;
+  --group-red-bg: #442022;
+  --group-red-text: #FAD2CF;
+
+  --group-yellow-accent: #FDD663;
+  --group-yellow-bg: #423514;
+  --group-yellow-text: #FEEFC3;
+
+  --group-green-accent: #81C995;
+  --group-green-bg: #193725;
+  --group-green-text: #CEEAD6;
+
+  --group-pink-accent: #FF8BCB;
+  --group-pink-bg: #441E36;
+  --group-pink-text: #FDCFE8;
+
+  --group-purple-accent: #C58AF9;
+  --group-purple-bg: #35204B;
+  --group-purple-text: #E9D2FD;
+
+  --group-cyan-accent: #78D9EC;
+  --group-cyan-bg: #16363E;
+  --group-cyan-text: #CBF0F8;
+
+  --group-orange-accent: #FCAD70;
+  --group-orange-bg: #442B16;
+  --group-orange-text: #FEDFC8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Guarantee the HTML [hidden] attribute always wins over author display: flex/grid rules */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Custom sleek M3 Dark scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(191, 195, 208, 0.22);
+  border-radius: var(--md-shape-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(191, 195, 208, 0.36);
+  background-clip: content-box;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
